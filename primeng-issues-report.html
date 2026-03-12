@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeNG Override Issues &mdash; UNOPS Opportunity+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet">
+<style>
+/* =========================================
+   BASE RESET & VARIABLES
+   ========================================= */
+:root {
+  --unops-blue: #0092d1;
+  --unops-blue-dark: #007bb8;
+  --unops-blue-darker: #005a8a;
+  --unops-blue2: #00669a;
+  --unops-midnight: #004976;
+  --unops-deepsea: #0d1e2f;
+  --unops-ocean: #4ec3e0;
+  --unops-red: #da291c;
+  --unops-cherry: #991e66;
+  --unops-orange: #e85c0e;
+  --unops-green: #4c9f38;
+  --unops-success: #10b981;
+  --unops-warning: #cc8400;
+  --surface-0: #ffffff;
+  --surface-50: #f8fafc;
+  --surface-100: #f1f5f9;
+  --surface-200: #e2e8f0;
+  --surface-300: #cbd5e1;
+  --surface-400: #94a3b8;
+  --surface-500: #64748b;
+  --surface-600: #475569;
+  --surface-700: #334155;
+  --surface-800: #1e293b;
+  --surface-900: #0f172a;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--surface-800);
+  background: var(--surface-50);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--surface-200);
+  padding: 0 2rem; height: 56px;
+  display: flex; align-items: center; gap: 1.5rem;
+  overflow-x: auto; white-space: nowrap;
+}
+.nav a {
+  font-size: .8125rem; font-weight: 500; color: var(--surface-500);
+  text-decoration: none; transition: color .15s;
+  flex-shrink: 0;
+}
+.nav a:hover, .nav a.active { color: var(--unops-blue); }
+.nav .nav-brand {
+  font-weight: 700; color: var(--unops-midnight);
+  margin-right: 1rem; font-size: .875rem;
+}
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 4rem 0 3rem; }
+section:first-of-type { padding-top: 5rem; }
+.section-label {
+  font-size: .75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--unops-blue); margin-bottom: .5rem;
+}
+h1 { font-size: 2.5rem; font-weight: 700; color: var(--surface-900); line-height: 1.15; margin-bottom: .75rem; }
+h2 { font-size: 1.75rem; font-weight: 700; color: var(--surface-900); line-height: 1.25; margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; font-weight: 600; color: var(--surface-800); line-height: 1.35; margin-bottom: .75rem; }
+h4 { font-size: 1rem; font-weight: 600; color: var(--surface-700); margin-bottom: .5rem; }
+p { margin-bottom: 1rem; color: var(--surface-600); }
+.lead { font-size: 1.125rem; color: var(--surface-600); line-height: 1.6; margin-bottom: 1.5rem; }
+.divider { height: 1px; background: var(--surface-200); margin: 3rem 0; }
+
+/* =========================================
+   STAT CARDS
+   ========================================= */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem; margin: 2rem 0;
+}
+.stat-card {
+  background: var(--surface-0); border: 1px solid var(--surface-200);
+  border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm); text-align: center;
+}
+.stat-card .stat-value {
+  font-size: 2rem; font-weight: 700; color: var(--unops-cherry);
+  line-height: 1.1;
+}
+.stat-card .stat-label {
+  font-size: .8125rem; font-weight: 500; color: var(--surface-500);
+  margin-top: .375rem;
+}
+
+/* =========================================
+   LAYER DIAGRAM
+   ========================================= */
+.layer-diagram {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0; margin: 2.5rem auto; max-width: 700px;
+}
+.layer-box {
+  width: 100%; padding: 1rem 1.5rem;
+  border: 2px solid; border-radius: var(--radius-md);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .875rem; font-weight: 500; position: relative;
+}
+.layer-box + .layer-arrow {
+  display: flex; justify-content: center; padding: .25rem 0;
+  color: var(--surface-400); font-size: 1.25rem;
+}
+.layer-1 { border-color: #22c55e; background: #f0fdf4; color: #15803d; }
+.layer-2 { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+.layer-3 { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+.layer-4 { border-color: #ef4444; background: #fef2f2; color: #dc2626; }
+.layer-5 { border-color: #991e66; background: #fdf2f8; color: #991e66; }
+.layer-tag {
+  font-size: .6875rem; font-weight: 700; padding: .125rem .5rem;
+  border-radius: 999px; background: currentColor; display: inline-block;
+}
+.layer-tag span { color: white; }
+
+/* =========================================
+   CARDS
+   ========================================= */
+.card {
+  background: var(--surface-0); border: 1px solid var(--surface-200);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;
+}
+.card-header {
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--surface-200);
+  background: var(--surface-50);
+}
+.card-body { padding: 1.5rem; }
+.card-footer {
+  padding: 1rem 1.5rem; border-top: 1px solid var(--surface-200);
+  background: var(--surface-50); font-size: .8125rem; color: var(--surface-500);
+}
+
+/* =========================================
+   CODE BLOCKS
+   ========================================= */
+.code-block {
+  margin: 1rem 0; border-radius: var(--radius-md); overflow: hidden;
+  border: 1px solid var(--surface-200);
+}
+.code-block-header {
+  padding: .5rem 1rem; background: var(--surface-800);
+  font-size: .75rem; font-weight: 600; color: var(--surface-300);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.code-block-header .file-path { color: var(--unops-ocean); }
+.code-block pre {
+  margin: 0; padding: 1rem; font-size: .8125rem; line-height: 1.6;
+  overflow-x: auto; background: #1e1e2e !important;
+}
+.code-block code { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: .8125rem; }
+
+/* =========================================
+   CALLOUT
+   ========================================= */
+.callout {
+  border-left: 4px solid; padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1.5rem 0; font-size: .875rem;
+}
+.callout-danger { border-color: var(--unops-cherry); background: #fdf2f8; color: #831843; }
+.callout-warning { border-color: var(--unops-orange); background: #fff7ed; color: #9a3412; }
+.callout-info { border-color: var(--unops-blue); background: #eff6ff; color: #1e40af; }
+.callout-success { border-color: var(--unops-success); background: #ecfdf5; color: #065f46; }
+.callout strong { font-weight: 600; }
+
+/* =========================================
+   BADGE / TAG
+   ========================================= */
+.badge {
+  display: inline-block; padding: .125rem .5rem; border-radius: 999px;
+  font-size: .6875rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.badge-danger { background: #fce4ec; color: var(--unops-cherry); }
+.badge-warning { background: #fff3e0; color: #e65100; }
+.badge-info { background: #e3f2fd; color: var(--unops-blue-darker); }
+.badge-success { background: #e8f5e9; color: #2e7d32; }
+.badge-neutral { background: var(--surface-100); color: var(--surface-600); }
+
+/* =========================================
+   SWATCH
+   ========================================= */
+.swatch-row { display: flex; align-items: center; gap: 1rem; margin: .75rem 0; }
+.swatch {
+  width: 64px; height: 40px; border-radius: var(--radius-sm);
+  border: 1px solid var(--surface-200); flex-shrink: 0;
+}
+.swatch-label { font-size: .8125rem; color: var(--surface-600); }
+.swatch-label code {
+  font-size: .75rem; background: var(--surface-100); padding: .125rem .375rem;
+  border-radius: 4px; font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* =========================================
+   COMPARISON GRID
+   ========================================= */
+.comparison-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin: 1.5rem 0;
+}
+.comparison-col h4 { margin-bottom: .75rem; }
+@media (max-width: 768px) { .comparison-grid { grid-template-columns: 1fr; } }
+
+/* =========================================
+   COMPONENT DEMO
+   ========================================= */
+.demo-row {
+  display: flex; gap: .75rem; align-items: center;
+  flex-wrap: wrap; margin: 1rem 0;
+}
+.demo-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .625rem 1rem; border-radius: var(--radius-md);
+  font-size: .875rem; font-weight: 500; font-family: var(--font-body);
+  cursor: pointer; border: 1px solid transparent;
+  transition: all .15s;
+}
+.demo-btn-primary { background: var(--unops-blue); color: #fff; border-color: var(--unops-blue); }
+.demo-btn-primary:hover { background: var(--unops-blue-dark); }
+.demo-btn-primary.disabled { opacity: .5; cursor: not-allowed; background: #e2e8f0; color: #94a3b8; border-color: #e2e8f0; }
+.demo-btn-outlined { background: transparent; color: var(--unops-blue); border-color: var(--unops-blue); }
+.demo-btn-text { background: transparent; color: var(--unops-blue); border: none; }
+.demo-input {
+  padding: .625rem .75rem; border: 1px solid var(--surface-300);
+  border-radius: var(--radius-md); font-size: .875rem;
+  font-family: var(--font-body); width: 100%; max-width: 320px;
+  outline: none; transition: border-color .15s;
+}
+.demo-input:focus { border-color: var(--unops-blue); box-shadow: 0 0 0 2px rgba(0,146,209,.15); }
+.demo-card-mock {
+  background: #fff; border: 1px solid var(--surface-200);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+  padding: 1.25rem; max-width: 320px;
+}
+.demo-card-mock h4 { color: var(--surface-900); margin-bottom: .25rem; }
+.demo-card-mock p { font-size: .8125rem; color: var(--surface-500); margin: 0; }
+
+/* =========================================
+   CONTRADICTION VISUAL
+   ========================================= */
+.mask-demo {
+  width: 100%; height: 80px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8125rem; font-weight: 600; position: relative;
+  border: 1px solid var(--surface-200);
+}
+.mask-demo .mask-inner {
+  width: 60%; height: 50px; background: #fff; border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md); display: flex; align-items: center;
+  justify-content: center; font-size: .75rem; color: var(--surface-600);
+  z-index: 1;
+}
+
+/* =========================================
+   ICON BUTTON DEMO
+   ========================================= */
+.icon-btn-demo {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-md); background: var(--unops-blue);
+  color: #fff; border: none; cursor: pointer;
+}
+
+/* =========================================
+   HEAT MAP
+   ========================================= */
+.heatmap-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem; margin: 1.5rem 0;
+}
+.heatmap-card {
+  background: var(--surface-0); border: 1px solid var(--surface-200);
+  border-radius: var(--radius-md); padding: 1rem 1.25rem;
+}
+.heatmap-card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: .75rem;
+}
+.heatmap-card-header h4 { margin: 0; font-size: .875rem; }
+.heatmap-count {
+  font-size: .75rem; font-weight: 700; padding: .125rem .5rem;
+  border-radius: 999px;
+}
+.heatmap-high { background: #fce4ec; color: var(--unops-cherry); }
+.heatmap-medium { background: #fff3e0; color: #e65100; }
+.heatmap-low { background: #fff8e1; color: #f57f17; }
+.heatmap-file {
+  font-size: .6875rem; color: var(--surface-500); padding: .125rem 0;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* =========================================
+   COMPONENT GALLERY
+   ========================================= */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 1.5rem; margin: 1.5rem 0;
+}
+@media (max-width: 540px) { .gallery-grid { grid-template-columns: 1fr; } }
+.gallery-item {
+  background: var(--surface-0); border: 1px solid var(--surface-200);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.gallery-item-header {
+  padding: .75rem 1.25rem; background: var(--surface-50);
+  border-bottom: 1px solid var(--surface-200);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.gallery-item-header h4 { margin: 0; }
+.gallery-item-body { padding: 1.25rem; }
+.gallery-item .code-block { margin: .75rem 0 0; }
+.gallery-item .code-block pre { font-size: .75rem; padding: .75rem; max-height: 180px; overflow-y: auto; }
+
+/* =========================================
+   OPTIONS CARDS
+   ========================================= */
+.options-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin: 2rem 0;
+}
+@media (max-width: 900px) { .options-grid { grid-template-columns: 1fr; } }
+.option-card {
+  background: var(--surface-0); border: 2px solid var(--surface-200);
+  border-radius: var(--radius-lg); padding: 1.5rem; position: relative;
+  transition: border-color .2s;
+}
+.option-card.recommended { border-color: var(--unops-blue); }
+.option-card.recommended::before {
+  content: 'RECOMMENDED'; position: absolute; top: -1px; right: 1.5rem;
+  background: var(--unops-blue); color: #fff; font-size: .625rem;
+  font-weight: 700; padding: .25rem .75rem; border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  letter-spacing: .05em;
+}
+.option-card h3 { font-size: 1.125rem; margin-bottom: .75rem; }
+.option-card p { font-size: .8125rem; margin-bottom: .75rem; }
+.option-meta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+  margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--surface-200);
+}
+.option-meta-item { font-size: .75rem; }
+.option-meta-item .meta-label { font-weight: 600; color: var(--surface-500); text-transform: uppercase; letter-spacing: .04em; }
+.option-meta-item .meta-value { color: var(--surface-800); font-weight: 500; margin-top: .125rem; }
+.pros-cons { margin: .75rem 0; }
+.pros-cons li {
+  font-size: .8125rem; padding: .25rem 0; list-style: none;
+  padding-left: 1.25rem; position: relative;
+}
+.pros-cons li::before {
+  position: absolute; left: 0; font-weight: 700;
+}
+.pros-cons .pro::before { content: '+'; color: var(--unops-success); }
+.pros-cons .con::before { content: '\2212'; color: var(--unops-cherry); }
+
+/* =========================================
+   PHASES TIMELINE
+   ========================================= */
+.timeline {
+  margin: 2rem 0; padding-left: 2rem;
+  border-left: 3px solid var(--surface-200);
+}
+.timeline-item {
+  position: relative; padding-bottom: 2rem; padding-left: 1.5rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -2.35rem; top: .25rem;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--unops-blue); border: 3px solid var(--surface-50);
+}
+.timeline-item h4 { color: var(--surface-900); margin-bottom: .25rem; }
+.timeline-item p { font-size: .8125rem; margin-bottom: .25rem; }
+
+/* =========================================
+   TABLE
+   ========================================= */
+.data-table {
+  width: 100%; border-collapse: collapse; margin: 1rem 0;
+  font-size: .8125rem;
+}
+.data-table th {
+  text-align: left; padding: .625rem 1rem;
+  background: var(--surface-50); border-bottom: 2px solid var(--surface-200);
+  font-weight: 600; color: var(--surface-700);
+}
+.data-table td {
+  padding: .625rem 1rem; border-bottom: 1px solid var(--surface-100);
+  color: var(--surface-600);
+}
+.data-table td code {
+  font-size: .75rem; background: var(--surface-100);
+  padding: .125rem .375rem; border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+.data-table .highlight-row { background: #fef2f2; }
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, var(--unops-midnight) 0%, var(--unops-deepsea) 100%);
+  color: #fff; padding: 6rem 0 4rem; margin-top: 56px;
+}
+.hero h1 { color: #fff; font-size: 2.75rem; }
+.hero .lead { color: rgba(255,255,255,.75); }
+.hero-meta {
+  display: flex; gap: 2rem; margin-top: 1.5rem;
+  font-size: .8125rem; color: rgba(255,255,255,.5);
+}
+.hero-meta span { display: flex; align-items: center; gap: .375rem; }
+
+/* =========================================
+   FONT DEMO
+   ========================================= */
+.font-demo {
+  padding: 1.25rem; border: 1px solid var(--surface-200);
+  border-radius: var(--radius-md); background: var(--surface-0);
+  margin: .5rem 0;
+}
+.font-demo-noto { font-family: 'Noto Sans', sans-serif; }
+.font-demo-inter { font-family: 'Inter', sans-serif; }
+.font-demo .font-label {
+  font-size: .6875rem; font-weight: 600; color: var(--surface-400);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem;
+}
+.font-demo .font-sample { font-size: 1.125rem; color: var(--surface-800); }
+
+/* =========================================
+   PRINT STYLES
+   ========================================= */
+@media print {
+  .nav { display: none; }
+  .hero { margin-top: 0; padding: 2rem 0; }
+  section { padding: 1.5rem 0; }
+  body { font-size: 12px; }
+  .code-block pre { max-height: none; white-space: pre-wrap; }
+  .options-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     NAVIGATION
+     ============================================= -->
+<nav class="nav">
+  <span class="nav-brand">UNOPS Opportunity+</span>
+  <a href="#summary">Summary</a>
+  <a href="#button-case">Button Case Study</a>
+  <a href="#contradictions">Contradictions</a>
+  <a href="#tokens">Token Duplication</a>
+  <a href="#heatmap">Override Heat Map</a>
+  <a href="#gallery">Component Gallery</a>
+  <a href="#options">Options</a>
+  <a href="#recommendation">Recommendation</a>
+</nav>
+
+<!-- =============================================
+     HERO
+     ============================================= -->
+<header class="hero">
+  <div class="container">
+    <div class="section-label" style="color:rgba(255,255,255,.5);">Technical Assessment</div>
+    <h1>PrimeNG Override Issues</h1>
+    <p class="lead">How layered SCSS overrides, duplicated design tokens, and specificity escalation have made the PrimeNG component library effectively redundant in the UNOPS Opportunity+ frontend.</p>
+    <div class="hero-meta">
+      <span>UNOPS.PAO.ClientApp</span>
+      <span>PrimeNG v19.1</span>
+      <span>Angular 19</span>
+      <span>March 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- =============================================
+     SECTION 1: EXECUTIVE SUMMARY
+     ============================================= -->
+<section id="summary">
+  <div class="container">
+    <div class="section-label">Section 1</div>
+    <h2>Executive Summary</h2>
+    <p class="lead">PrimeNG v19 provides a comprehensive design token system (<code>definePreset</code>) that allows full customization of every component through a single configuration file. Instead of using this system as intended, the codebase has accumulated <strong>5+ competing override layers</strong> that fight each other for specificity, resulting in ~7,700 lines of redundant styling code.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">7,700+</div>
+        <div class="stat-label">Lines of override code</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5,210</div>
+        <div class="stat-label">Lines in preset file</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">62+</div>
+        <div class="stat-label">Files using ::ng-deep</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">40+</div>
+        <div class="stat-label">Files using !important</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4&times;</div>
+        <div class="stat-label">Same color defined in 4 files</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5&times;</div>
+        <div class="stat-label">Button styled in 5 places</div>
+      </div>
+    </div>
+
+    <h3>The Override Cascade</h3>
+    <p>Each layer below overrides the one above it. The bottom layers exist because the team did not trust or fully understand the layers above.</p>
+
+    <div class="layer-diagram">
+      <div class="layer-box layer-1">
+        <span>Layer 1 &mdash; PrimeNG Material Preset <em>(base library)</em></span>
+        <span class="layer-tag"><span>Built-in</span></span>
+      </div>
+      <div class="layer-arrow">&darr;</div>
+      <div class="layer-box layer-2">
+        <span>Layer 2 &mdash; <code>unops.preset.ts</code></span>
+        <span class="layer-tag"><span>5,210 lines</span></span>
+      </div>
+      <div class="layer-arrow">&darr; overridden by</div>
+      <div class="layer-box layer-3">
+        <span>Layer 3 &mdash; <code>primeng-unops-theme.scss</code></span>
+        <span class="layer-tag"><span>885 lines</span></span>
+      </div>
+      <div class="layer-arrow">&darr; overridden by</div>
+      <div class="layer-box layer-4">
+        <span>Layer 4 &mdash; <code>unops-utilities.scss</code> with <code>!important</code></span>
+        <span class="layer-tag"><span>580 lines</span></span>
+      </div>
+      <div class="layer-arrow">&darr; overridden by</div>
+      <div class="layer-box layer-5">
+        <span>Layer 5 &mdash; 62+ component SCSS files with <code>::ng-deep</code></span>
+        <span class="layer-tag"><span>Scattered</span></span>
+      </div>
+    </div>
+
+    <div class="callout callout-danger">
+      <strong>The result:</strong> PrimeNG is reduced to a structural/behavioral library only. Its entire theming system &mdash; the primary value proposition of using a component library &mdash; is circumvented.
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 2: BUTTON CASE STUDY
+     ============================================= -->
+<section id="button-case">
+  <div class="container">
+    <div class="section-label">Section 2</div>
+    <h2>Case Study: The Primary Button</h2>
+    <p class="lead">A single primary button is styled in <strong>5 separate locations</strong> across the codebase. Each layer re-implements the same visual intent, creating a maintenance nightmare where changing button styling requires edits in 5 files.</p>
+
+    <h3>Visual Result</h3>
+    <div class="demo-row">
+      <button class="demo-btn demo-btn-primary">Primary Button</button>
+      <button class="demo-btn demo-btn-outlined">Outlined</button>
+      <button class="demo-btn demo-btn-text">Text</button>
+      <button class="demo-btn demo-btn-primary disabled">Disabled</button>
+    </div>
+    <p style="font-size:.8125rem;color:var(--surface-400);margin-top:.5rem;">All four states above are defined in every single layer below.</p>
+
+    <h3>Layer 1 &mdash; Preset Token Definition</h3>
+    <p>This is the <strong>correct and only</strong> place to define button styling in PrimeNG v19.</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="file-path">src/styles/themes/unops.preset.ts</span>
+        <span>Lines 974&ndash;1021</span>
+      </div>
+      <pre><code class="language-typescript">button: {
+    root: {
+        borderRadius: "{form.field.border.radius}",
+        roundedBorderRadius: "2rem",
+        gap: "0.5rem",
+        paddingX: "1rem",
+        paddingY: "0.625rem",
+        iconOnlyWidth: "3rem",
+        label: { fontWeight: "500" },
+        // ...
+    },
+    colorScheme: {
+        light: {
+            root: {
+                primary: {
+                    background: "{primary.color}",
+                    hoverBackground: "{primary.hover.color}",
+                    activeBackground: "{primary.active.color}",
+                    borderColor: "{primary.color}",
+                    color: "{primary.contrast.color}",
+                    // ...
+                }
+            }
+        }
+    }
+}</code></pre>
+    </div>
+    <div class="callout callout-success">
+      <strong>This is sufficient.</strong> PrimeNG generates all CSS from these tokens at runtime. No further styling should be needed.
+    </div>
+
+    <h3>Layer 2 &mdash; SCSS Class Override <span class="badge badge-warning">Redundant</span></h3>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="file-path">src/styles/primeng-unops-theme.scss</span>
+        <span>Lines 9&ndash;42</span>
+      </div>
+      <pre><code class="language-scss">.p-button {
+  font-family: var(--unops-font-body);
+  font-weight: var(--unops-font-weight-medium);
+  font-size: var(--unops-font-size-body-medium);
+  border-radius: var(--unops-radius-lg);
+  padding: var(--unops-spacing-sm) var(--unops-spacing-md);
+  min-height: var(--unops-min-touch);
+  transition: all var(--unops-duration-short) var(--unops-easing-smooth);
+  border: 1px solid transparent;
+
+  &:not(.p-button-outlined):not(.p-button-text):not(.p-button-link) {
+    background: var(--unops-primary);
+    color: var(--unops-primary-on);
+    border-color: var(--unops-primary);
+
+    &:hover:not(:disabled) {
+      background: var(--unops-primary-dark);
+      border-color: var(--unops-primary-dark);
+      box-shadow: var(--unops-shadow-md);
+    }
+  }
+}</code></pre>
+    </div>
+    <div class="callout callout-warning">
+      <strong>Why this exists:</strong> The team didn't use <code>--unops-*</code> tokens inside the preset; instead they created a parallel token system and applied it via SCSS overrides &mdash; bypassing PrimeNG's theming entirely.
+    </div>
+
+    <h3>Layer 3 &mdash; Utility Class with <code>!important</code> <span class="badge badge-danger">Redundant</span></h3>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="file-path">src/styles/unops-utilities.scss</span>
+        <span>Lines 55&ndash;84</span>
+      </div>
+      <pre><code class="language-scss">.unops-button-primary {
+  background: var(--unops-primary) !important;
+  color: var(--unops-primary-on) !important;
+  border: 1px solid var(--unops-primary) !important;
+  border-radius: var(--unops-radius-lg) !important;
+  padding: var(--unops-spacing-sm) var(--unops-spacing-md) !important;
+  font-family: var(--unops-font-body) !important;
+  font-weight: var(--unops-font-weight-medium) !important;
+  font-size: var(--unops-font-size-body-medium) !important;
+  transition: all var(--unops-duration-short) var(--unops-easing-smooth) !important;
+  cursor: pointer !important;
+  min-height: var(--unops-min-touch) !important;
+  /* ... 15 more !important declarations for hover, active, etc. */
+}</code></pre>
+    </div>
+    <div class="callout callout-danger">
+      <strong>Every single property</strong> uses <code>!important</code>. This exists because Layer 2 couldn't beat the preset's specificity &mdash; a direct consequence of having both Layer 1 and Layer 2 define the same thing.
+    </div>
+
+    <h3>Layer 4 &mdash; CSS Token File <span class="badge badge-danger">Redundant</span></h3>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="file-path">src/styles/unops-design-tokens.css</span>
+        <span>Lines 289&ndash;307</span>
+      </div>
+      <pre><code class="language-css">.unops-button-primary {
+  background-color: var(--unops-primary);
+  color: var(--unops-primary-on);
+  border: 1px solid var(--unops-primary);
+  border-radius: var(--unops-radius-lg);
+  padding: var(--unops-spacing-sm) var(--unops-spacing-md);
+  font-family: var(--unops-font-body);
+  font-weight: var(--unops-font-weight-medium);
+  font-size: var(--unops-font-size-body-medium);
+  transition: all var(--unops-duration-short) var(--unops-easing-smooth);
+  cursor: pointer;
+  min-height: var(--unops-min-touch);
+}</code></pre>
+    </div>
+    <div class="callout callout-warning">
+      <strong>Identical</strong> to Layer 3 but without <code>!important</code> &mdash; making it dead code that's silently overridden.
+    </div>
+
+    <h3>Layer 5 &mdash; SCSS Mixin <span class="badge badge-danger">Redundant</span></h3>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="file-path">src/styles/unops-design-tokens.scss</span>
+        <span>Lines 261&ndash;320</span>
+      </div>
+      <pre><code class="language-scss">@mixin unops-button($variant: 'primary') {
+  display: inline-flex;
+  align-items: center;
+  padding: $unops-spacing-sm $unops-spacing-md;
+  border-radius: $unops-radius-lg;
+  font-family: $unops-font-body;
+  font-weight: $unops-font-weight-medium;
+  font-size: $unops-font-size-body-medium;
+  border: 1px solid transparent;
+  transition: all $unops-duration-short $unops-easing-smooth;
+  cursor: pointer;
+  min-height: $unops-min-touch;
+
+  @if $variant == 'primary' {
+    background-color: $unops-primary;
+    color: $unops-primary-on;
+    border-color: $unops-primary;
+    // ...hover, active states
+  }
+}</code></pre>
+    </div>
+    <div class="callout callout-danger">
+      <strong>A fifth implementation</strong> of the same button, this time as a SCSS mixin using <code>$unops-*</code> variables. Same intent, same values, different syntax &mdash; yet another file to update.
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 3: CONTRADICTIONS
+     ============================================= -->
+<section id="contradictions">
+  <div class="container">
+    <div class="section-label">Section 3</div>
+    <h2>Direct Contradictions Between Layers</h2>
+    <p class="lead">Layers don't just duplicate &mdash; they actively <strong>contradict</strong> each other. The final rendered result depends on CSS specificity and load order, making behavior unpredictable.</p>
+
+    <!-- Contradiction A -->
+    <div class="card" style="margin-top:2rem;">
+      <div class="card-header">
+        <h3 style="margin:0;">Contradiction A &mdash; Dialog Mask Background</h3>
+      </div>
+      <div class="card-body">
+        <div class="comparison-grid">
+          <div class="comparison-col">
+            <h4>Preset says: <span class="badge badge-info">Dark overlay</span></h4>
+            <div class="mask-demo" style="background: rgba(0,0,0,0.32);">
+              <div class="mask-inner">Dialog</div>
+            </div>
+            <div class="code-block" style="margin-top:.75rem;">
+              <div class="code-block-header"><span class="file-path">unops.preset.ts</span><span>Line 421</span></div>
+              <pre><code class="language-typescript">mask: {
+    background: "rgba(0,0,0,0.32)",
+    color: "{surface.200}"
+}</code></pre>
+            </div>
+          </div>
+          <div class="comparison-col">
+            <h4><code>styles.scss</code> forces: <span class="badge badge-danger">White overlay</span></h4>
+            <div class="mask-demo" style="background: rgba(255,255,255,0.5);">
+              <div class="mask-inner">Dialog</div>
+            </div>
+            <div class="code-block" style="margin-top:.75rem;">
+              <div class="code-block-header"><span class="file-path">src/styles.scss</span><span>Line 17</span></div>
+              <pre><code class="language-css">:root {
+  --p-mask-background: rgba(255, 255, 255, 0.5) !important;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-danger">
+          <strong>Impact:</strong> The preset definition is dead code. The <code>!important</code> override always wins, making the preset value meaningless. Developers editing the preset will see no effect.
+        </div>
+      </div>
+    </div>
+
+    <!-- Contradiction B -->
+    <div class="card">
+      <div class="card-header">
+        <h3 style="margin:0;">Contradiction B &mdash; Font Family</h3>
+      </div>
+      <div class="card-body">
+        <div class="comparison-grid">
+          <div class="comparison-col">
+            <h4>Preset configures: <span class="badge badge-info">Noto Sans</span></h4>
+            <div class="font-demo font-demo-noto">
+              <div class="font-label">Noto Sans (from preset)</div>
+              <div class="font-sample">The quick brown fox jumps over the lazy dog. 0123456789</div>
+            </div>
+            <div class="code-block" style="margin-top:.75rem;">
+              <div class="code-block-header"><span class="file-path">unops.preset.ts</span><span>Line 24</span></div>
+              <pre><code class="language-typescript">fonts: {
+    primary: "'Noto Sans', sans-serif",
+    icon: "'Material Icons', sans-serif"
+}</code></pre>
+            </div>
+          </div>
+          <div class="comparison-col">
+            <h4>CSS tokens override with: <span class="badge badge-danger">Inter</span></h4>
+            <div class="font-demo font-demo-inter">
+              <div class="font-label">Inter (from CSS tokens)</div>
+              <div class="font-sample">The quick brown fox jumps over the lazy dog. 0123456789</div>
+            </div>
+            <div class="code-block" style="margin-top:.75rem;">
+              <div class="code-block-header"><span class="file-path">unops-design-tokens.css</span><span>Line 167</span></div>
+              <pre><code class="language-css">:root {
+  --unops-font-body: 'Inter', 'Noto Sans', -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-warning">
+          <strong>Impact:</strong> PrimeNG components render with Noto Sans (from the preset). SCSS-overridden components render with Inter (from <code>--unops-font-body</code>). The app has two fonts competing for the same text.
+        </div>
+      </div>
+    </div>
+
+    <!-- Contradiction C -->
+    <div class="card">
+      <div class="card-header">
+        <h3 style="margin:0;">Contradiction C &mdash; Icon Button Width</h3>
+      </div>
+      <div class="card-body">
+        <div class="comparison-grid">
+          <div class="comparison-col">
+            <h4>Preset defines: <span class="badge badge-info">3rem (48px)</span></h4>
+            <div style="margin:1rem 0;">
+              <span class="icon-btn-demo" style="width:48px;height:48px;font-size:1.25rem;" title="48px">&times;</span>
+              <span style="font-size:.75rem;color:var(--surface-400);margin-left:.5rem;">48px &times; 48px</span>
+            </div>
+            <div class="code-block" style="margin-top:.75rem;">
+              <div class="code-block-header"><span class="file-path">unops.preset.ts</span><span>Line 981</span></div>
+              <pre><code class="language-typescript">button: {
+    root: {
+        iconOnlyWidth: "3rem",  // 48px
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="comparison-col">
+            <h4><code>_common.scss</code> forces: <span class="badge badge-danger">2.4rem (38px)</span></h4>
+            <div style="margin:1rem 0;">
+              <span class="icon-btn-demo" style="width:38px;height:38px;font-size:1rem;" title="38px">&times;</span>
+              <span style="font-size:.75rem;color:var(--surface-400);margin-left:.5rem;">38px &times; 38px</span>
+            </div>
+            <div class="code-block" style="margin-top:.75rem;">
+              <div class="code-block-header"><span class="file-path">public/layout/variables/_common.scss</span><span>Line 22</span></div>
+              <pre><code class="language-css">:root {
+  --p-button-icon-only-width: 2.4rem !important;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-danger">
+          <strong>Impact:</strong> The preset value is overridden by <code>!important</code>. Developers editing the preset will be confused when their changes have no visible effect.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 4: TOKEN QUADRUPLICATION
+     ============================================= -->
+<section id="tokens">
+  <div class="container">
+    <div class="section-label">Section 4</div>
+    <h2>The Same Color Defined 4 Times</h2>
+    <p class="lead">The UNOPS primary color <code style="background:#0092d1;color:#fff;padding:.125rem .5rem;border-radius:4px;">#0092d1</code> is defined in four separate files using four different syntaxes. Changing the brand color requires updating all four &mdash; miss one and you get visual inconsistency.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:30%;">File</th>
+          <th style="width:30%;">Token Format</th>
+          <th style="width:15%;">Value</th>
+          <th>Swatch</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td><code>unops.preset.ts</code></td>
+          <td><code>unops_color_blue.400</code></td>
+          <td><code>#0092d1</code></td>
+          <td><div class="swatch" style="background:#0092d1;width:48px;height:28px;display:inline-block;vertical-align:middle;"></div></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><code>unops-design-tokens.css</code></td>
+          <td><code>--unops-primary</code></td>
+          <td><code>#0092d1</code></td>
+          <td><div class="swatch" style="background:#0092d1;width:48px;height:28px;display:inline-block;vertical-align:middle;"></div></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><code>unops-design-tokens.scss</code></td>
+          <td><code>$unops-primary</code></td>
+          <td><code>#0092d1</code></td>
+          <td><div class="swatch" style="background:#0092d1;width:48px;height:28px;display:inline-block;vertical-align:middle;"></div></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><code>tailwind.config.js</code></td>
+          <td><code>unops-primary.DEFAULT</code></td>
+          <td><code>#0092d1</code></td>
+          <td><div class="swatch" style="background:#0092d1;width:48px;height:28px;display:inline-block;vertical-align:middle;"></div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-danger">
+      <strong>Cost of a single color change:</strong> Edit 4 files in 4 different syntaxes (TypeScript object, CSS custom property, SCSS variable, JavaScript object). In a properly architected system, this would be <strong>1 file</strong>.
+    </div>
+
+    <h3>The Full Token Duplication Map</h3>
+    <p>This isn't limited to the primary color. Every design token (spacing, radius, typography, shadows) is duplicated across the same four files:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Token Category</th><th>Preset (.ts)</th><th>CSS vars (.css)</th><th>SCSS vars (.scss)</th><th>Tailwind (.js)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Primary colors (10 shades)</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Secondary colors (10 shades)</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Accent colors (7 groups)</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Neutral colors (10 shades)</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Spacing scale (7 values)</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Border radius (7 values)</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Box shadows (4 levels)</td><td>&mdash;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Font families</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Font sizes (12 values)</td><td>&mdash;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+        <tr><td>Font weights (5 values)</td><td>&mdash;</td><td>&#10004;</td><td>&#10004;</td><td>&#10004;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 5: HEAT MAP
+     ============================================= -->
+<section id="heatmap">
+  <div class="container">
+    <div class="section-label">Section 5</div>
+    <h2><code>::ng-deep</code> &amp; <code>!important</code> Override Heat Map</h2>
+    <p class="lead"><code>::ng-deep</code> is <strong>deprecated</strong> in Angular and is a direct symptom of broken global theming. If the preset and global styles were correct, components would never need to penetrate Angular's view encapsulation.</p>
+
+    <div class="callout callout-danger">
+      <strong>62+ component SCSS files</strong> use <code>::ng-deep</code> to override PrimeNG styles. <strong>40+ files</strong> use <code>!important</code>. These are escape hatches that indicate the styling architecture has failed.
+    </div>
+
+    <div class="heatmap-grid">
+
+      <div class="heatmap-card">
+        <div class="heatmap-card-header">
+          <h4>Opportunities</h4>
+          <span class="heatmap-count heatmap-high">18 files</span>
+        </div>
+        <div class="heatmap-file">opportunity-view.component.scss</div>
+        <div class="heatmap-file">opportunity-overview-section.component.scss</div>
+        <div class="heatmap-file">opportunity-where-section.component.scss</div>
+        <div class="heatmap-file">opportunity-when-section.component.scss</div>
+        <div class="heatmap-file">opportunity-why-section.component.scss</div>
+        <div class="heatmap-file">opportunity-what-section.component.scss</div>
+        <div class="heatmap-file">opportunity-who-section.component.scss</div>
+        <div class="heatmap-file">opportunity-team-section.component.scss</div>
+        <div class="heatmap-file">opportunity-dst-section.component.scss</div>
+        <div class="heatmap-file">opportunity-collaboration.component.scss</div>
+        <div class="heatmap-file">opportunity-statement-section.component.scss</div>
+        <div class="heatmap-file">opportunity-analysis-section.component.scss</div>
+        <div class="heatmap-file">opportunity-documents.component.scss</div>
+        <div class="heatmap-file">opportunity-ai-comparison.component.scss</div>
+        <div class="heatmap-file">opportunity-related-items.component.scss</div>
+        <div class="heatmap-file">opportunity-decision-info-panel.component.scss</div>
+        <div class="heatmap-file">reject-opportunity-dialog.component.scss</div>
+        <div class="heatmap-file">approve-opportunity-dialog.component.scss</div>
+      </div>
+
+      <div class="heatmap-card">
+        <div class="heatmap-card-header">
+          <h4>AI Features</h4>
+          <span class="heatmap-count heatmap-high">6 files</span>
+        </div>
+        <div class="heatmap-file">ai-assistant-panel.component.scss (29 usages!)</div>
+        <div class="heatmap-file">ai-panel.component.scss (46 usages!)</div>
+        <div class="heatmap-file">ai-prompt.component.scss</div>
+        <div class="heatmap-file">ai-content.component.scss</div>
+        <div class="heatmap-file">content-renderer.component.scss</div>
+        <div class="heatmap-file">collapsible-thought.component.scss</div>
+      </div>
+
+      <div class="heatmap-card">
+        <div class="heatmap-card-header">
+          <h4>Partners</h4>
+          <span class="heatmap-count heatmap-medium">7 files</span>
+        </div>
+        <div class="heatmap-file">partner-tree.component.scss (6 usages)</div>
+        <div class="heatmap-file">partner-view.component.ts (18 inline)</div>
+        <div class="heatmap-file">partner-tree-view.component.ts</div>
+        <div class="heatmap-file">partner-tree-page.component.ts</div>
+        <div class="heatmap-file">partner-tabs.component.ts</div>
+        <div class="heatmap-file">org-structure-dialog.component.scss</div>
+        <div class="heatmap-file">contact-view.component.ts</div>
+      </div>
+
+      <div class="heatmap-card">
+        <div class="heatmap-card-header">
+          <h4>Layouts</h4>
+          <span class="heatmap-count heatmap-medium">5 files</span>
+        </div>
+        <div class="heatmap-file">sidebar.component.scss</div>
+        <div class="heatmap-file">topbar.component.scss (5 usages)</div>
+        <div class="heatmap-file">breadcrumb.component.scss</div>
+        <div class="heatmap-file">global-filters-dialog.component.scss (7 usages)</div>
+        <div class="heatmap-file">org-unit-selector.component.scss</div>
+      </div>
+
+      <div class="heatmap-card">
+        <div class="heatmap-card-header">
+          <h4>Shared Components</h4>
+          <span class="heatmap-count heatmap-medium">10 files</span>
+        </div>
+        <div class="heatmap-file">workflow.component.scss</div>
+        <div class="heatmap-file">stage-workflow.component.scss</div>
+        <div class="heatmap-file">responsive-tabs.component.scss</div>
+        <div class="heatmap-file">document-upload.component.scss</div>
+        <div class="heatmap-file">document.component.scss</div>
+        <div class="heatmap-file">timeline.component.scss (22 usages!)</div>
+        <div class="heatmap-file">tour-control.component.scss</div>
+        <div class="heatmap-file">ai-comparison.component.scss</div>
+        <div class="heatmap-file">dashboard-card.component.scss</div>
+        <div class="heatmap-file">splitter.component.scss</div>
+      </div>
+
+      <div class="heatmap-card">
+        <div class="heatmap-card-header">
+          <h4>Admin &amp; Other</h4>
+          <span class="heatmap-count heatmap-low">10 files</span>
+        </div>
+        <div class="heatmap-file">entity-manager.component.scss</div>
+        <div class="heatmap-file">user-management.component.scss</div>
+        <div class="heatmap-file">bulk-entity-artifact-update.component.scss</div>
+        <div class="heatmap-file">search-result.component.scss</div>
+        <div class="heatmap-file">login.component.scss</div>
+        <div class="heatmap-file">sign-up.component.scss</div>
+        <div class="heatmap-file">home-dashboard.component.scss</div>
+        <div class="heatmap-file">interaction-detail.component.scss</div>
+        <div class="heatmap-file">create-opportunity-from-interactions-dialog.scss</div>
+        <div class="heatmap-file">duplicate-indicator/summary.component.scss</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 6: COMPONENT GALLERY
+     ============================================= -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-label">Section 6</div>
+    <h2>Component Gallery &mdash; Preset vs. SCSS Override</h2>
+    <p class="lead">For each major PrimeNG component, the preset already defines complete theming. The SCSS override file then <strong>re-implements the same styling</strong> using a parallel token system.</p>
+
+    <div class="gallery-grid">
+
+      <!-- Button -->
+      <div class="gallery-item">
+        <div class="gallery-item-header">
+          <h4>p-button</h4>
+          <span class="badge badge-danger">Redundant</span>
+        </div>
+        <div class="gallery-item-body">
+          <div class="demo-row">
+            <button class="demo-btn demo-btn-primary">Primary</button>
+            <button class="demo-btn demo-btn-outlined">Outlined</button>
+            <button class="demo-btn demo-btn-text">Text</button>
+          </div>
+          <div class="comparison-grid" style="margin-top:1rem;">
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--surface-400);text-transform:uppercase;margin-bottom:.25rem;">Preset defines</div>
+              <div class="code-block"><pre><code class="language-typescript">primary: {
+  background: "{primary.color}",
+  hoverBackground: "{primary.hover.color}",
+  color: "{primary.contrast.color}",
+}</code></pre></div>
+            </div>
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--unops-cherry);text-transform:uppercase;margin-bottom:.25rem;">SCSS overrides with</div>
+              <div class="code-block"><pre><code class="language-scss">.p-button {
+  background: var(--unops-primary);
+  color: var(--unops-primary-on);
+  border-color: var(--unops-primary);
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="gallery-item">
+        <div class="gallery-item-header">
+          <h4>pInputText</h4>
+          <span class="badge badge-danger">Redundant</span>
+        </div>
+        <div class="gallery-item-body">
+          <input class="demo-input" type="text" placeholder="Enter text...">
+          <div class="comparison-grid" style="margin-top:1rem;">
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--surface-400);text-transform:uppercase;margin-bottom:.25rem;">Preset defines</div>
+              <div class="code-block"><pre><code class="language-typescript">formField: {
+  background: "{surface.0}",
+  borderColor: "{surface.100}",
+  focusBorderColor: "{primary.color}",
+  borderRadius: "{border.radius.md}",
+}</code></pre></div>
+            </div>
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--unops-cherry);text-transform:uppercase;margin-bottom:.25rem;">SCSS overrides with</div>
+              <div class="code-block"><pre><code class="language-scss">.p-inputtext {
+  background: var(--unops-surface-primary);
+  border: 1px solid var(--unops-neutral-300);
+  border-radius: var(--unops-radius-md);
+  &:focus { border-color: var(--unops-primary); }
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="gallery-item">
+        <div class="gallery-item-header">
+          <h4>p-card</h4>
+          <span class="badge badge-danger">Redundant</span>
+        </div>
+        <div class="gallery-item-body">
+          <div class="demo-card-mock">
+            <h4>Card Title</h4>
+            <p>Card content with subtitle text.</p>
+          </div>
+          <div class="comparison-grid" style="margin-top:1rem;">
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--surface-400);text-transform:uppercase;margin-bottom:.25rem;">Preset defines</div>
+              <div class="code-block"><pre><code class="language-typescript">card: {
+  root: {
+    background: "{content.background}",
+    borderRadius: "{border.radius.xl}",
+    shadow: "...",
+  }
+}</code></pre></div>
+            </div>
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--unops-cherry);text-transform:uppercase;margin-bottom:.25rem;">SCSS overrides with</div>
+              <div class="code-block"><pre><code class="language-scss">.p-card {
+  background: var(--unops-surface-primary);
+  border: 1px solid var(--unops-neutral-200);
+  border-radius: var(--unops-radius-lg);
+  box-shadow: var(--unops-shadow-md);
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel -->
+      <div class="gallery-item">
+        <div class="gallery-item-header">
+          <h4>p-panel</h4>
+          <span class="badge badge-danger">Redundant</span>
+        </div>
+        <div class="gallery-item-body">
+          <div style="border:1px solid var(--surface-200);border-radius:var(--radius-lg);overflow:hidden;">
+            <div style="padding:.75rem 1rem;background:var(--surface-50);border-bottom:1px solid var(--surface-200);font-weight:600;font-size:.875rem;">Panel Header</div>
+            <div style="padding:1rem;font-size:.8125rem;color:var(--surface-600);">Panel content area</div>
+          </div>
+          <div class="comparison-grid" style="margin-top:1rem;">
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--surface-400);text-transform:uppercase;margin-bottom:.25rem;">Preset defines</div>
+              <div class="code-block"><pre><code class="language-typescript">panel: {
+  header: {
+    background: "{content.background}",
+    borderColor: "{content.border.color}",
+    borderRadius: "{content.border.radius}",
+  }
+}</code></pre></div>
+            </div>
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--unops-cherry);text-transform:uppercase;margin-bottom:.25rem;">SCSS overrides with</div>
+              <div class="code-block"><pre><code class="language-scss">.p-panel {
+  background: var(--unops-surface-primary);
+  border: 1px solid var(--unops-neutral-200);
+  .p-panel-header {
+    background: var(--unops-surface-secondary);
+  }
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dialog -->
+      <div class="gallery-item">
+        <div class="gallery-item-header">
+          <h4>p-dialog</h4>
+          <span class="badge badge-danger">Redundant</span>
+        </div>
+        <div class="gallery-item-body">
+          <div style="border:1px solid var(--surface-200);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);overflow:hidden;max-width:300px;">
+            <div style="padding:.75rem 1rem;border-bottom:1px solid var(--surface-200);font-weight:600;font-size:.875rem;display:flex;justify-content:space-between;"><span>Dialog Title</span><span style="color:var(--surface-400);cursor:pointer;">&times;</span></div>
+            <div style="padding:1rem;font-size:.8125rem;color:var(--surface-600);">Dialog content area</div>
+            <div style="padding:.75rem 1rem;border-top:1px solid var(--surface-200);text-align:right;"><button class="demo-btn demo-btn-primary" style="padding:.375rem .75rem;font-size:.75rem;">Confirm</button></div>
+          </div>
+          <div class="comparison-grid" style="margin-top:1rem;">
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--surface-400);text-transform:uppercase;margin-bottom:.25rem;">Preset defines</div>
+              <div class="code-block"><pre><code class="language-typescript">dialog: {
+  root: {
+    background: "{overlay.modal.background}",
+    borderRadius: "{overlay.modal.border.radius}",
+    shadow: "{overlay.modal.shadow}",
+  }
+}</code></pre></div>
+            </div>
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--unops-cherry);text-transform:uppercase;margin-bottom:.25rem;">SCSS overrides with</div>
+              <div class="code-block"><pre><code class="language-scss">.p-dialog {
+  background: var(--unops-surface-primary);
+  border-radius: var(--unops-radius-xl);
+  box-shadow: var(--unops-shadow-xl);
+  .p-dialog-header { ... }
+  .p-dialog-content { ... }
+  .p-dialog-footer { ... }
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="gallery-item">
+        <div class="gallery-item-header">
+          <h4>p-table</h4>
+          <span class="badge badge-danger">Redundant</span>
+        </div>
+        <div class="gallery-item-body">
+          <div style="border:1px solid var(--surface-200);border-radius:var(--radius-lg);overflow:hidden;font-size:.8125rem;">
+            <table style="width:100%;border-collapse:collapse;">
+              <thead><tr style="background:var(--surface-50);"><th style="padding:.5rem .75rem;text-align:left;border-bottom:2px solid var(--surface-200);font-weight:600;">Name</th><th style="padding:.5rem .75rem;text-align:left;border-bottom:2px solid var(--surface-200);font-weight:600;">Status</th></tr></thead>
+              <tbody><tr><td style="padding:.5rem .75rem;border-bottom:1px solid var(--surface-100);">Project Alpha</td><td style="padding:.5rem .75rem;border-bottom:1px solid var(--surface-100);">Active</td></tr><tr><td style="padding:.5rem .75rem;">Project Beta</td><td style="padding:.5rem .75rem;">Draft</td></tr></tbody>
+            </table>
+          </div>
+          <div class="comparison-grid" style="margin-top:1rem;">
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--surface-400);text-transform:uppercase;margin-bottom:.25rem;">Preset defines</div>
+              <div class="code-block"><pre><code class="language-typescript">datatable: {
+  headerCell: {
+    background: "{content.background}",
+    borderColor: "{datatable.border.color}",
+    color: "{content.color}",
+  }
+}</code></pre></div>
+            </div>
+            <div>
+              <div style="font-size:.6875rem;font-weight:600;color:var(--unops-cherry);text-transform:uppercase;margin-bottom:.25rem;">SCSS overrides with</div>
+              <div class="code-block"><pre><code class="language-scss">.p-datatable {
+  background: var(--unops-surface-primary);
+  .p-datatable-thead > tr > th {
+    background: var(--unops-surface-secondary);
+    color: var(--unops-neutral-900);
+  }
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 7: THE THREE OPTIONS
+     ============================================= -->
+<section id="options">
+  <div class="container">
+    <div class="section-label">Section 7</div>
+    <h2>The Three Options</h2>
+    <p class="lead">Each path forward has distinct trade-offs in effort, risk, and long-term sustainability.</p>
+
+    <div class="options-grid">
+
+      <div class="option-card recommended">
+        <h3>Option 1: Clean Up</h3>
+        <p>Revert to a preset-only approach. Delete redundant SCSS layers, consolidate tokens into a single source of truth, and fix the preset to handle all component theming.</p>
+        <ul class="pros-cons">
+          <li class="pro">Preserves all existing design work and intent</li>
+          <li class="pro">Single source of truth for all theming</li>
+          <li class="pro">PrimeNG upgrades become trivial</li>
+          <li class="pro">New components automatically match the theme</li>
+          <li class="con">Visual regressions during transition (fixable)</li>
+          <li class="con">Requires methodical, component-by-component validation</li>
+        </ul>
+        <div class="option-meta">
+          <div class="option-meta-item"><div class="meta-label">Effort</div><div class="meta-value">2&ndash;3 sprints (phased)</div></div>
+          <div class="option-meta-item"><div class="meta-label">Risk</div><div class="meta-value">Medium</div></div>
+          <div class="option-meta-item"><div class="meta-label">Long-term cost</div><div class="meta-value">Low</div></div>
+          <div class="option-meta-item"><div class="meta-label">Upgrade safety</div><div class="meta-value">High</div></div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <h3>Option 2: Continue Patching</h3>
+        <p>Keep the current layered approach and add overrides as needed for new components and design changes.</p>
+        <ul class="pros-cons">
+          <li class="pro">No immediate disruption</li>
+          <li class="pro">Team continues with familiar patterns</li>
+          <li class="con">Every styling change costs 4&ndash;6&times; normal effort</li>
+          <li class="con">PrimeNG version upgrades become extremely risky</li>
+          <li class="con">New components require overrides at every layer</li>
+          <li class="con">::ng-deep count will keep growing</li>
+          <li class="con">!important escalation continues</li>
+        </ul>
+        <div class="option-meta">
+          <div class="option-meta-item"><div class="meta-label">Effort</div><div class="meta-value">Ongoing (cumulative)</div></div>
+          <div class="option-meta-item"><div class="meta-label">Risk</div><div class="meta-value">Low now, high later</div></div>
+          <div class="option-meta-item"><div class="meta-label">Long-term cost</div><div class="meta-value">Very high</div></div>
+          <div class="option-meta-item"><div class="meta-label">Upgrade safety</div><div class="meta-value">Very low</div></div>
+        </div>
+      </div>
+
+      <div class="option-card">
+        <h3>Option 3: Switch Libraries</h3>
+        <p>Replace PrimeNG entirely with a different component library (e.g., Angular Material, NG-ZORRO, Spartan UI).</p>
+        <ul class="pros-cons">
+          <li class="pro">Fresh start without accumulated overrides</li>
+          <li class="pro">Opportunity to choose a simpler library</li>
+          <li class="con">3&ndash;6 month rewrite of all 60+ components</li>
+          <li class="con">Same team may repeat same override patterns</li>
+          <li class="con">Root cause is process, not technology</li>
+          <li class="con">Loss of all current preset investment (5,210 lines)</li>
+          <li class="con">High regression risk during transition</li>
+        </ul>
+        <div class="option-meta">
+          <div class="option-meta-item"><div class="meta-label">Effort</div><div class="meta-value">3&ndash;6 months</div></div>
+          <div class="option-meta-item"><div class="meta-label">Risk</div><div class="meta-value">High</div></div>
+          <div class="option-meta-item"><div class="meta-label">Long-term cost</div><div class="meta-value">Medium</div></div>
+          <div class="option-meta-item"><div class="meta-label">Upgrade safety</div><div class="meta-value">Unknown</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- =============================================
+     SECTION 8: RECOMMENDED PATH
+     ============================================= -->
+<section id="recommendation">
+  <div class="container">
+    <div class="section-label">Section 8</div>
+    <h2>Recommended Path Forward</h2>
+    <p class="lead">Option 1 (Clean Up) is the strongest path. Framed as a <strong>phased cleanup</strong> rather than a rewrite, it preserves all existing design work while systematically removing the layers that make the library redundant.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Phase 1 &mdash; Consolidate Design Tokens</h4>
+        <p><strong>Risk: Low</strong> &nbsp;&bull;&nbsp; Estimated: 1 sprint</p>
+        <p>Establish a single source of truth for all design tokens. The CSS custom properties file (<code>unops-design-tokens.css</code>) becomes the canonical source. The SCSS variables file, Tailwind config, and PrimeNG preset all consume from it &mdash; no more duplicated hex values.</p>
+        <p><strong>Delete:</strong> Duplicate color/spacing/font definitions from <code>unops-design-tokens.scss</code>, <code>tailwind.config.js</code>, and <code>unops.preset.ts</code>. Replace with references to CSS variables.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Phase 2 &mdash; Migrate SCSS Overrides into Preset</h4>
+        <p><strong>Risk: Medium</strong> &nbsp;&bull;&nbsp; Estimated: 1&ndash;2 sprints</p>
+        <p>Component by component, remove rules from <code>primeng-unops-theme.scss</code> and verify that the preset handles each one correctly. Fix the preset where needed. Target: delete the entire 885-line file.</p>
+        <p><strong>Delete:</strong> <code>primeng-unops-theme.scss</code> (component by component, not all at once).</p>
+        <p><strong>Delete:</strong> Button/card/surface utility classes from <code>unops-utilities.scss</code> that duplicate PrimeNG &amp; Tailwind.</p>
+        <p><strong>Delete:</strong> <code>!important</code> variable overrides from <code>_common.scss</code> and <code>styles.scss</code> &mdash; move values into preset.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Phase 3 &mdash; Eliminate <code>::ng-deep</code> Overrides</h4>
+        <p><strong>Risk: Medium</strong> &nbsp;&bull;&nbsp; Estimated: 1 sprint</p>
+        <p>With global theming cleaned up, most <code>::ng-deep</code> usages become unnecessary. Remove them component by component, verifying visual correctness. Any remaining legitimate layout-specific styles can use Angular's <code>:host ::ng-deep</code> sparingly with a code review gate.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <h4>Phase 4 &mdash; Establish Process Guardrails</h4>
+        <p><strong>Risk: None</strong> &nbsp;&bull;&nbsp; Estimated: 1&ndash;2 days</p>
+        <p>Add code review rules and documentation:</p>
+        <ul style="font-size:.8125rem;margin:.5rem 0;padding-left:1.25rem;color:var(--surface-600);">
+          <li>No <code>.p-*</code> class overrides in SCSS &mdash; all PrimeNG styling goes through the preset</li>
+          <li>No new <code>::ng-deep</code> without explicit approval</li>
+          <li>No <code>!important</code> on PrimeNG variables</li>
+          <li>Design token changes happen in one canonical file only</li>
+          <li>PR template includes "Does this change add PrimeNG overrides?" checkbox</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="callout callout-success" style="margin-top:2rem;">
+      <strong>Expected outcome:</strong> ~5,000+ lines of redundant code removed. Single source of truth for theming. PrimeNG upgrades become safe. New components automatically match the design system. Styling changes cost 1&times; instead of 4&ndash;6&times;.
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="padding:3rem 0;text-align:center;font-size:.75rem;color:var(--surface-400);border-top:1px solid var(--surface-200);margin-top:2rem;">
+  <div class="container">
+    UNOPS Opportunity+ &mdash; PrimeNG Technical Assessment &mdash; March 2026
+  </div>
+</footer>
+
+<!-- Syntax Highlighting -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-scss.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+
+<!-- Active nav highlight on scroll -->
+<script>
+(function() {
+  var links = document.querySelectorAll('.nav a[href^="#"]');
+  var sections = [];
+  links.forEach(function(link) {
+    var id = link.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) sections.push({ el: el, link: link });
+  });
+  function onScroll() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    sections.forEach(function(s) {
+      if (s.el.offsetTop <= scrollY) current = s;
+    });
+    links.forEach(function(l) { l.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
