@@ -196,6 +196,40 @@ p { margin-bottom: 1rem; color: var(--surface-600); }
 .callout-info { border-color: var(--unops-blue); background: #eff6ff; color: #1e40af; }
 .callout-success { border-color: var(--unops-success); background: #ecfdf5; color: #065f46; }
 .callout strong { font-weight: 600; }
+.callout-critical {
+  border: 2px solid var(--unops-cherry);
+  border-left: 6px solid var(--unops-cherry);
+  background: linear-gradient(135deg, #fdf2f8 0%, #fef2f2 100%);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  margin: 2rem 0;
+  font-size: .875rem;
+  color: #831843;
+}
+.callout-critical .callout-critical-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--unops-cherry);
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.callout-critical ul {
+  margin: .75rem 0;
+  padding-left: 1.25rem;
+}
+.callout-critical li {
+  margin-bottom: .5rem;
+  line-height: 1.5;
+}
+.callout-critical .callout-critical-recommendation {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(153,30,102,.2);
+  font-weight: 600;
+  color: var(--unops-cherry);
+}
 
 /* =========================================
    BADGE / TAG
@@ -1334,7 +1368,7 @@ p { margin-bottom: 1rem; color: var(--surface-600); }
           <li class="con">Requires methodical, component-by-component validation</li>
         </ul>
         <div class="option-meta">
-          <div class="option-meta-item"><div class="meta-label">Effort</div><div class="meta-value">2&ndash;3 sprints (phased)</div></div>
+          <div class="option-meta-item"><div class="meta-label">Effort</div><div class="meta-value">1&ndash;2 sprints (AI-assisted)</div></div>
           <div class="option-meta-item"><div class="meta-label">Risk</div><div class="meta-value">Medium</div></div>
           <div class="option-meta-item"><div class="meta-label">Long-term cost</div><div class="meta-value">Low</div></div>
           <div class="option-meta-item"><div class="meta-label">Upgrade safety</div><div class="meta-value">High</div></div>
@@ -1396,31 +1430,45 @@ p { margin-bottom: 1rem; color: var(--surface-600); }
     <h2>Recommended Path Forward</h2>
     <p class="lead">Option 1 (Clean Up) is the strongest path. Framed as a <strong>phased cleanup</strong> rather than a rewrite, it preserves all existing design work while systematically removing the layers that make the library redundant.</p>
 
+    <div class="callout-critical">
+      <div class="callout-critical-title">&#9888; Risk: Building New Pages Before Cleanup Is Complete</div>
+      <ul>
+        <li><strong>Double work is unavoidable.</strong> New pages built now will inherit the broken styling architecture &mdash; 5+ override layers, duplicated tokens, and specificity conflicts. Once the cleanup establishes the preset as the single source of truth, these pages will need to be restyled from scratch because their overrides will either conflict with or be made redundant by the corrected architecture.</li>
+        <li><strong>Cleanup scope grows with every new file.</strong> Every new <code>::ng-deep</code> or <code>!important</code> added during this period increases the number of files that must be audited and corrected. This directly increases visual regression risk and extends the cleanup timeline.</li>
+        <li><strong>Design decisions will shift under you.</strong> Layout choices, spacing, and component styling made now are based on a broken foundation where layers contradict each other (e.g. which font family wins, which dialog mask renders). Once the preset is the single source of truth, these components may look or behave differently &mdash; requiring another round of design review and adjustment.</li>
+        <li><strong>The 4&ndash;6&times; styling cost multiplier applies to every new page.</strong> As documented in this report, any styling change currently requires edits across 4&ndash;6 files. New pages built in this state inherit that same multiplier &mdash; work that would take 1 hour after cleanup takes 4&ndash;6 hours now.</li>
+      </ul>
+      <div class="callout-critical-recommendation">Recommendation: pause new feature page development until Phase 1 and Phase 2 are complete. After that, new pages will cost a fraction of the current effort, will align with the design system automatically, and will not require rework.</div>
+    </div>
+
     <div class="timeline">
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <h4>Phase 1 &mdash; Consolidate Design Tokens</h4>
-        <p><strong>Risk: Low</strong> &nbsp;&bull;&nbsp; Estimated: 1 sprint</p>
+        <p><strong>Risk: Low</strong> &nbsp;&bull;&nbsp; Estimated: 2&ndash;3 days</p>
         <p>Establish a single source of truth for all design tokens. The CSS custom properties file (<code>unops-design-tokens.css</code>) becomes the canonical source. The SCSS variables file, Tailwind config, and PrimeNG preset all consume from it &mdash; no more duplicated hex values.</p>
         <p><strong>Delete:</strong> Duplicate color/spacing/font definitions from <code>unops-design-tokens.scss</code>, <code>tailwind.config.js</code>, and <code>unops.preset.ts</code>. Replace with references to CSS variables.</p>
+        <p style="font-size:.8125rem;color:var(--unops-blue-darker);background:#eff6ff;padding:.5rem .75rem;border-radius:var(--radius-sm);margin-top:.5rem;"><strong>AI-assisted:</strong> Cursor handles mechanical token deduplication, find-and-replace across files, and generating CSS variable references. <strong>Human judgment needed:</strong> resolving contradictions (e.g. which font family is canonical), verifying token values match design intent.</p>
       </div>
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <h4>Phase 2 &mdash; Migrate SCSS Overrides into Preset</h4>
-        <p><strong>Risk: Medium</strong> &nbsp;&bull;&nbsp; Estimated: 1&ndash;2 sprints</p>
+        <p><strong>Risk: Medium</strong> &nbsp;&bull;&nbsp; Estimated: 1 sprint (3&ndash;5 days coding, remainder is validation)</p>
         <p>Component by component, remove rules from <code>primeng-unops-theme.scss</code> and verify that the preset handles each one correctly. Fix the preset where needed. Target: delete the entire 885-line file.</p>
         <p><strong>Delete:</strong> <code>primeng-unops-theme.scss</code> (component by component, not all at once).</p>
         <p><strong>Delete:</strong> Button/card/surface utility classes from <code>unops-utilities.scss</code> that duplicate PrimeNG &amp; Tailwind.</p>
         <p><strong>Delete:</strong> <code>!important</code> variable overrides from <code>_common.scss</code> and <code>styles.scss</code> &mdash; move values into preset.</p>
+        <p style="font-size:.8125rem;color:var(--unops-blue-darker);background:#eff6ff;padding:.5rem .75rem;border-radius:var(--radius-sm);margin-top:.5rem;"><strong>AI-assisted:</strong> Cursor handles migrating SCSS rules into preset syntax, removing redundant class overrides, and deleting <code>!important</code> declarations. <strong>Human judgment needed:</strong> resolving contradictions between layers (e.g. dialog mask: dark vs. white overlay), visual regression testing per component, confirming design intent for each override that is removed.</p>
       </div>
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <h4>Phase 3 &mdash; Eliminate <code>::ng-deep</code> Overrides</h4>
-        <p><strong>Risk: Medium</strong> &nbsp;&bull;&nbsp; Estimated: 1 sprint</p>
+        <p><strong>Risk: Medium</strong> &nbsp;&bull;&nbsp; Estimated: 3&ndash;5 days</p>
         <p>With global theming cleaned up, most <code>::ng-deep</code> usages become unnecessary. Remove them component by component, verifying visual correctness. Any remaining legitimate layout-specific styles can use Angular's <code>:host ::ng-deep</code> sparingly with a code review gate.</p>
+        <p style="font-size:.8125rem;color:var(--unops-blue-darker);background:#eff6ff;padding:.5rem .75rem;border-radius:var(--radius-sm);margin-top:.5rem;"><strong>AI-assisted:</strong> Cursor handles identifying and removing <code>::ng-deep</code> usages, rewriting component styles to use global tokens. <strong>Human judgment needed:</strong> visual regression verification per component, deciding which <code>::ng-deep</code> usages are legitimate layout overrides worth keeping.</p>
       </div>
 
       <div class="timeline-item">
@@ -1435,12 +1483,14 @@ p { margin-bottom: 1rem; color: var(--surface-600); }
           <li>Design token changes happen in one canonical file only</li>
           <li>PR template includes "Does this change add PrimeNG overrides?" checkbox</li>
         </ul>
+        <p style="font-size:.8125rem;color:var(--unops-blue-darker);background:#eff6ff;padding:.5rem .75rem;border-radius:var(--radius-sm);margin-top:.5rem;"><strong>AI-assisted:</strong> Cursor handles generating lint rules, PR templates, and documentation drafts. <strong>Human judgment needed:</strong> finalising code review policy, team alignment on the new workflow.</p>
       </div>
 
     </div>
 
     <div class="callout callout-success" style="margin-top:2rem;">
       <strong>Expected outcome:</strong> ~5,000+ lines of redundant code removed. Single source of truth for theming. PrimeNG upgrades become safe. New components automatically match the design system. Styling changes cost 1&times; instead of 4&ndash;6&times;.
+      <br><br><strong>Total estimated duration: 1&ndash;2 sprints end-to-end.</strong> AI-assisted development with Cursor compresses the coding work to approximately 1 week. The remaining time is visual regression testing, design decision resolution, and QA &mdash; work that requires human eyes and judgment.
     </div>
 
   </div>
